@@ -6,6 +6,7 @@ const I18N = {
     "nav.about": "À propos", "nav.skills": "Compétences", "nav.projects": "Projets",
     "nav.experience": "Expérience", "nav.education": "Formation", "nav.contact": "Contact",
     "nav.cv": "Télécharger mon CV",
+    "nav.cv_ready": "Télécharger mon CV (approuvé)",
     "hero.hello": "Bonjour, je suis",
     "hero.cta_projects": "Voir mes projets", "hero.cta_contact": "Me contacter",
     "hero.cta_chat": "Discuter avec mon assistant IA",
@@ -37,11 +38,13 @@ const I18N = {
     "cv.pending": "Demande en attente d'approbation.",
     "cv.rejected": "Demande refusée.",
     "cv.none": "Aucune demande enregistrée pour ce navigateur.",
+    "cv.approved": "Accès approuvé, téléchargement du CV...",
   },
   en: {
     "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects",
     "nav.experience": "Experience", "nav.education": "Education", "nav.contact": "Contact",
     "nav.cv": "Download my CV",
+    "nav.cv_ready": "Download my CV (approved)",
     "hero.hello": "Hi, I'm",
     "hero.cta_projects": "See my projects", "hero.cta_contact": "Contact me",
     "hero.cta_chat": "Chat with my AI assistant",
@@ -73,6 +76,7 @@ const I18N = {
     "cv.pending": "Request pending approval.",
     "cv.rejected": "Request denied.",
     "cv.none": "No request registered for this browser.",
+    "cv.approved": "Access approved, downloading CV...",
   }
 };
 
@@ -327,10 +331,50 @@ async function init() {
 
   /* ---------- CV à accès contrôlé ---------- */
   const cvModal = $("#cv-modal");
-  const openCvModal = (msg) => { cvModal.hidden = false; if (msg) $("#cv-status").textContent = msg; };
-  const closeCvModal = () => { cvModal.hidden = true; };
+  let cvPoll = null;
+  const stopCvPolling = () => { if (cvPoll) { clearInterval(cvPoll); cvPoll = null; } };
+
+  async function refreshCvStatus() {
+    try {
+      const resp = await fetch("/api/cv/status");
+      const data = await resp.json();
+      const btn = $("#cv-btn");
+      if (data.status === "approved") {
+        btn.classList.add("cv-ready");
+        btn.textContent = t("nav.cv_ready");
+      } else {
+        btn.classList.remove("cv-ready");
+        btn.textContent = t("nav.cv");
+      }
+      return data.status || "none";
+    } catch (e) {
+      return "none";
+    }
+  }
+
+  function startCvPolling() {
+    stopCvPolling();
+    cvPoll = setInterval(async () => {
+      const status = await refreshCvStatus();
+      const el = $("#cv-status");
+      if (status === "approved") {
+        stopCvPolling();
+        el.textContent = t("cv.approved");
+        setTimeout(() => { closeCvModal(); tryCvDownload(); }, 700);
+      } else if (status === "pending") {
+        el.textContent = t("cv.pending");
+      } else if (status === "rejected") {
+        stopCvPolling();
+        el.textContent = t("cv.rejected");
+      }
+    }, 4000);
+  }
+
+  const openCvModal = (msg) => { cvModal.hidden = false; if (msg) $("#cv-status").textContent = msg; startCvPolling(); };
+  const closeCvModal = () => { cvModal.hidden = true; stopCvPolling(); };
   $("#cv-modal-close").addEventListener("click", closeCvModal);
   cvModal.addEventListener("click", (e) => { if (e.target === cvModal) closeCvModal(); });
+  refreshCvStatus();
 
   async function tryCvDownload() {
     try {

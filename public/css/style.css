@@ -210,6 +210,8 @@ img { max-width: 100%; }
 .site-footer { border-top: 1px solid var(--card-border); padding: 24px 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; flex-wrap: wrap; }
 
+#cv-btn.cv-ready { border-color: #22c55e; color: #4ade80; }
+
 /* ---------- Modale CV ---------- */
 #cv-form { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 #cv-form input {
