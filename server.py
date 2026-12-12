@@ -35,6 +35,7 @@ import json
 import os
 import re
 import secrets
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -302,8 +303,8 @@ def handle_chat(message, lang=None):
 class Handler(BaseHTTPRequestHandler):
     server_version = "Portfolio/1.0"
 
-    def log_message(self, fmt, *args):  # log concis
-        print("%s - %s" % (self.address_string(), fmt % args))
+    def log_message(self, fmt, *args):  # log concis, flush immédiat (visible en live dans les logs Render)
+        print("%s - %s" % (self.address_string(), fmt % args), flush=True)
 
     def _send_json(self, obj, status=200):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -500,6 +501,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    # stdout en line-buffering : chaque log de requête part immédiatement dans les logs Render
+    # (sinon buffer par blocs de 8 Ko et les requêtes n'apparaissent qu'à l'arrêt du process)
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except Exception:
+        pass
     if LLM_ENABLED:
         print(f"Portfolio sur http://localhost:{PORT}  (LLM: {LLM_PROVIDER}/{LLM_MODEL})")
     else:
