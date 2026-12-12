@@ -25,7 +25,10 @@ const I18N = {
     "chat.welcome": "Bonjour ! Je suis l'assistant IA d'Ahmed. Je réponds à vos questions sur son profil, ses projets, son expérience et ses compétences à partir de sa base de connaissances. Que souhaitez-vous savoir ?",
     "chat.suggestions": ["Quels sont ses projets ?", "Parle-moi de son expérience", "Comment le contacter ?"],
     "chat.error": "Une erreur est survenue, réessayez.",
-    "chat.sources": "Sources :"
+    "chat.sources": "Sources :",
+    "chat.badge.llm": "LLM",
+    "chat.badge.rag": "base de connaissances",
+    "chat.badge.fallback": "hors base"
   },
   en: {
     "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects",
@@ -50,7 +53,10 @@ const I18N = {
     "chat.welcome": "Hello! I'm Ahmed's AI assistant. I answer questions about his profile, projects, experience and skills from his knowledge base. What would you like to know?",
     "chat.suggestions": ["What are his projects?", "Tell me about his experience", "How can I contact him?"],
     "chat.error": "Something went wrong, please try again.",
-    "chat.sources": "Sources:"
+    "chat.sources": "Sources:",
+    "chat.badge.llm": "LLM",
+    "chat.badge.rag": "knowledge base",
+    "chat.badge.fallback": "off-base"
   }
 };
 
@@ -224,10 +230,16 @@ function toggleChat(open) {
   if (open) $("#chat-text").focus();
 }
 
-function addMessage(text, who, sources) {
+function addMessage(text, who, sources, mode) {
   const div = document.createElement("div");
   div.className = `chat-msg ${who}`;
   div.textContent = text;
+  if (who === "bot" && mode) {
+    const badge = document.createElement("span");
+    badge.className = "chat-mode";
+    badge.textContent = t("chat.badge." + mode) || mode;
+    div.appendChild(badge);
+  }
   if (sources && sources.length) {
     const src = document.createElement("span");
     src.className = "src";
@@ -238,7 +250,7 @@ function addMessage(text, who, sources) {
   $("#chat-messages").scrollTop = $("#chat-messages").scrollHeight;
   return div;
 }
-const addBotMessage = (text, sources) => addMessage(text, "bot", sources);
+const addBotMessage = (text, sources, mode) => addMessage(text, "bot", sources, mode);
 const addUserMessage = (text) => addMessage(text, "user");
 
 function renderChatSuggestions() {
@@ -261,7 +273,7 @@ async function sendChat(message) {
     if (!resp.ok) throw new Error(String(resp.status));
     const data = await resp.json();
     typing.remove();
-    addBotMessage(data.answer, data.sources);
+    addBotMessage(data.answer, data.sources, data.mode);
   } catch (e) {
     typing.remove();
     addBotMessage(t("chat.error"));
