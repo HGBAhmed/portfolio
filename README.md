@@ -34,6 +34,26 @@ Le CV téléchargeable est `public/assets/CV-Ahmed-Hadi-Goni-Boulama.pdf` (rempl
 Pour enrichir le chatbot : ajoute une fiche dans `knowledge-base.json` avec un `id`, des
 `tags`, des exemples de questions `q.fr` / `q.en` et une réponse `a.fr` / `a.en`.
 
+## CV en téléchargement contrôlé (anti-accès direct)
+
+Le bouton « Télécharger mon CV » ne sert **pas** le PDF directement :
+1. le visiteur saisit son email (+ nom, société) → `POST /api/cv/request` ;
+2. une **notification push** est envoyée au propriétaire avec des liens **Approuver / Refuser** ;
+3. une fois approuvé, le visiteur reclique sur le bouton et obtient le PDF (`GET /api/cv/download`, cookie de session).
+
+Le PDF n'est **pas dans le repo** (`private/` est gitignoré) : sur Render, l'ajouter via
+**Settings → Secret Files** (ex : `/etc/secrets/CV-Ahmed-Boulama.pdf`) puis définir
+`CV_PATH=/etc/secrets/CV-Ahmed-Boulama.pdf`.
+
+Notifications (gratuites, au choix) :
+- **ntfy.sh** (recommandé, 2 min) : installe l'app ntfy.sh, choisis un topic secret
+  (ex : `cv-ahmed-x7k2`), et définis `NTFY_TOPIC=cv-ahmed-x7k2` sur Render ;
+- **Telegram** : crée un bot via @BotFather, récupère `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`.
+
+Autres variables : `ADMIN_TOKEN` (généré et affiché dans les logs si absent — le définir
+en secret sur Render), `PUBLIC_URL` (ex : `https://portfolio-ahmed.onrender.com`, pour les
+liens d'approbation dans les notifications). Admin : `GET /api/cv/requests?token=<ADMIN_TOKEN>`.
+
 ## Pousser sur GitHub
 
 ```bash

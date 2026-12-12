@@ -28,7 +28,15 @@ const I18N = {
     "chat.sources": "Sources :",
     "chat.badge.llm": "LLM",
     "chat.badge.rag": "base de connaissances",
-    "chat.badge.fallback": "hors base"
+    "chat.badge.fallback": "hors base",
+    "cv.title": "Télécharger mon CV",
+    "cv.text": "L'accès au CV est soumis à validation. Laisse ton email professionnel : dès que la demande est approuvée, reclique sur le bouton pour télécharger le PDF.",
+    "cv.email_ph": "email@entreprise.com", "cv.name_ph": "Ton nom", "cv.company_ph": "Société",
+    "cv.submit": "Demander l'accès",
+    "cv.sent": "Demande envoyée à Ahmed. Reclique sur le bouton CV dès approbation.",
+    "cv.pending": "Demande en attente d'approbation.",
+    "cv.rejected": "Demande refusée.",
+    "cv.none": "Aucune demande enregistrée pour ce navigateur.",
   },
   en: {
     "nav.about": "About", "nav.skills": "Skills", "nav.projects": "Projects",
@@ -56,7 +64,15 @@ const I18N = {
     "chat.sources": "Sources:",
     "chat.badge.llm": "LLM",
     "chat.badge.rag": "knowledge base",
-    "chat.badge.fallback": "off-base"
+    "chat.badge.fallback": "off-base",
+    "cv.title": "Download my CV",
+    "cv.text": "CV access requires approval. Leave your work email: once approved, click the button again to download the PDF.",
+    "cv.email_ph": "email@company.com", "cv.name_ph": "Your name", "cv.company_ph": "Company",
+    "cv.submit": "Request access",
+    "cv.sent": "Request sent to Ahmed. Click the CV button again once approved.",
+    "cv.pending": "Request pending approval.",
+    "cv.rejected": "Request denied.",
+    "cv.none": "No request registered for this browser.",
   }
 };
 
@@ -308,6 +324,56 @@ async function init() {
   });
 
   applyLang();
+
+  /* ---------- CV à accès contrôlé ---------- */
+  const cvModal = $("#cv-modal");
+  const openCvModal = (msg) => { cvModal.hidden = false; if (msg) $("#cv-status").textContent = msg; };
+  const closeCvModal = () => { cvModal.hidden = true; };
+  $("#cv-modal-close").addEventListener("click", closeCvModal);
+  cvModal.addEventListener("click", (e) => { if (e.target === cvModal) closeCvModal(); });
+
+  async function tryCvDownload() {
+    try {
+      const resp = await fetch("/api/cv/download");
+      if (resp.ok) {
+        const blob = await resp.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "CV-Ahmed-Boulama.pdf";
+        a.click();
+        URL.revokeObjectURL(url);
+        return;
+      }
+      const data = await resp.json().catch(() => ({}));
+      const msg = data.status === "pending" ? t("cv.pending")
+                : data.status === "rejected" ? t("cv.rejected")
+                : t("cv.none");
+      openCvModal(msg);
+    } catch (e) {
+      openCvModal(t("cv.none"));
+    }
+  }
+  $("#cv-btn").addEventListener("click", tryCvDownload);
+  $("#cv-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    $("#cv-status").textContent = "";
+    try {
+      const resp = await fetch("/api/cv/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: $("#cv-email").value.trim(),
+          name: $("#cv-name").value.trim(),
+          company: $("#cv-company").value.trim()
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      $("#cv-status").textContent = resp.ok ? t("cv.sent") : (data.error || t("chat.error"));
+    } catch (err) {
+      $("#cv-status").textContent = t("chat.error");
+    }
+  });
 
   const mascot = $("#mascot");
   mascot.addEventListener("click", () => {

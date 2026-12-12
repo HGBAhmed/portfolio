@@ -25,7 +25,7 @@
           <button id="lang-fr" class="lang-btn active" type="button">FR</button>
           <button id="lang-en" class="lang-btn" type="button">EN</button>
         </div>
-        <a href="assets/CV-Ahmed-Boulama.pdf" download class="btn btn-outline btn-sm" data-i18n="nav.cv">Télécharger mon CV</a>
+        <button id="cv-btn" class="btn btn-outline btn-sm" type="button" data-i18n="nav.cv">Télécharger mon CV</button>
         <button class="burger" id="burger" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
       </div>
     </nav>
@@ -141,6 +141,22 @@
       <a href="#top" data-i18n="footer.top">Retour en haut</a>
     </div>
   </footer>
+
+  <!-- MODALE CV (accès contrôlé) -->
+  <div class="project-modal" id="cv-modal" hidden>
+    <div class="project-modal-box">
+      <button class="modal-close" id="cv-modal-close" type="button">×</button>
+      <h3 data-i18n="cv.title">Télécharger mon CV</h3>
+      <p data-i18n="cv.text">L'accès au CV est soumis à validation. Laisse ton email professionnel : dès que la demande est approuvée, reclique sur le bouton pour télécharger le PDF.</p>
+      <form id="cv-form">
+        <input type="email" id="cv-email" required maxlength="200" data-i18n-placeholder="cv.email_ph" placeholder="email@entreprise.com" />
+        <input type="text" id="cv-name" maxlength="100" data-i18n-placeholder="cv.name_ph" placeholder="Ton nom" />
+        <input type="text" id="cv-company" maxlength="100" data-i18n-placeholder="cv.company_ph" placeholder="Société" />
+        <button class="btn btn-primary" type="submit" data-i18n="cv.submit">Demander l'accès</button>
+      </form>
+      <p class="cv-status" id="cv-status"></p>
+    </div>
+  </div>
 
   <!-- CHATBOT -->
   <button class="chat-fab" id="chat-fab" type="button" aria-label="Ouvrir le chat">

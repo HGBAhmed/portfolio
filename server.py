@@ -30,11 +30,16 @@ Si l'appel LLM échoue, le serveur retombe automatiquement sur la réponse RAG l
 Lancement :  python server.py   (PORT env utilisé par Render, 8000 en local)
 """
 
+import hmac
 import json
 import os
+import re
+import secrets
 import time
+import urllib.parse
 import urllib.request
 import urllib.error
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from rag import RAGEngine, detect_lang
@@ -69,6 +74,76 @@ if LLM_API_KEY and LLM_PROVIDER not in DEFAULT_MODELS:
     LLM_ENABLED = False
 
 rag = RAGEngine()
+
+# ---------- CV en téléchargement contrôlé ----------
+# Le PDF n'est PAS dans public/ : il est servi uniquement via /api/cv/download
+# après approbation du propriétaire (liens approve/deny envoyés par notification).
+CV_PATH = os.environ.get("CV_PATH", os.path.join(BASE_DIR, "private", "CV-Ahmed-Boulama.pdf"))
+ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "").strip()
+_generated_admin_token = None
+if not ADMIN_TOKEN:
+    _generated_admin_token = secrets.token_urlsafe(24)
+    ADMIN_TOKEN = _generated_admin_token
+PUBLIC_URL = os.environ.get("PUBLIC_URL", "").strip().rstrip("/")
+CV_REQUESTS_FILE = os.path.join(DATA_DIR, "cv-requests.json")
+CV_REQUESTS = {}          # id -> {email, name, company, status, created, download_token}
+CV_RATE = {}              # rate limiting spécifique /api/cv/request : 5/min/IP
+EMAIL_RE = re.compile(r"^[^@\s]{1,100}@[^@\s]{1,100}\.[^@\s]{1,100}$")
+
+# Notification push (au choix, gratuits, sans carte) :
+#   NTFY_TOPIC=cv-ahmed-xxxx            -> notif sur l'app ntfy.sh (téléphone)
+#   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID -> notif Telegram
+# Sans config : la demande est loguée (visible dans les logs Render) et listable via /api/cv/requests
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+
+try:
+    with open(CV_REQUESTS_FILE, encoding="utf-8") as f:
+        CV_REQUESTS = json.load(f)
+except Exception:
+    CV_REQUESTS = {}
+
+
+def save_cv_requests():
+    try:
+        with open(CV_REQUESTS_FILE, "w", encoding="utf-8") as f:
+            json.dump(CV_REQUESTS, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print("sauvegarde demandes CV impossible (disque éphémère ?) :", e)
+
+
+def notify(text):
+    """Envoie une notification push au propriétaire (ntfy.sh ou Telegram), sinon log."""
+    if NTFY_TOPIC:
+        try:
+            req = urllib.request.Request(
+                f"https://ntfy.sh/{NTFY_TOPIC}", data=text.encode("utf-8"), method="POST",
+                headers={"Title": "Portfolio - demande de CV", "Tags": "briefcase", "Priority": "high"})
+            urllib.request.urlopen(req, timeout=10).read()
+            return
+        except Exception as e:
+            print("ntfy erreur:", e)
+    if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
+        try:
+            _post_json(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+                       {"chat_id": TELEGRAM_CHAT_ID, "text": text}, {})
+            return
+        except Exception as e:
+            print("telegram erreur:", e)
+    print("NOTIFICATION (log Render):", text.replace("\n", " | "))
+
+
+def cv_rate_ok(ip):
+    now = time.time()
+    times = [t for t in CV_RATE.get(ip, []) if now - t < 60]
+    if len(times) >= 5:
+        CV_RATE[ip] = times
+        return False
+    times.append(now)
+    CV_RATE[ip] = times
+    return True
+
 
 MIME = {
     ".html": "text/html; charset=utf-8",
@@ -217,10 +292,74 @@ class Handler(BaseHTTPRequestHandler):
             return full
         return None
 
+    def _cookie(self, name):
+        for part in self.headers.get("Cookie", "").split(";"):
+            k, _, v = part.strip().partition("=")
+            if k == name:
+                return v
+        return None
+
+    def _base_url(self):
+        return PUBLIC_URL or f"http://{self.headers.get('Host', 'localhost')}"
+
+    def _send_html(self, html, status=200):
+        body = html.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _cv_serve_pdf(self):
+        if not os.path.isfile(CV_PATH):
+            return self._send_json({"error": "CV non configuré côté serveur (Secret File Render)"}, 404)
+        with open(CV_PATH, "rb") as f:
+            body = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/pdf")
+        self.send_header("Content-Disposition", 'attachment; filename="CV-Ahmed-Boulama.pdf"')
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
-        path = self.path.split("?", 1)[0]
+        path, _, qs = self.path.partition("?")
+        query = urllib.parse.parse_qs(qs)
         if path == "/api/health":
-            return self._send_json({"status": "ok", "llm": LLM_ENABLED, "provider": LLM_PROVIDER or None, "model": LLM_MODEL or None})
+            return self._send_json({"status": "ok", "llm": LLM_ENABLED, "provider": LLM_PROVIDER or None, "model": LLM_MODEL or None, "cv_gated": True})
+        if path == "/api/cv/status":
+            rid = self._cookie("cv_req")
+            req = CV_REQUESTS.get(rid or "")
+            return self._send_json({"status": req["status"] if req else "none"})
+        if path == "/api/cv/download":
+            rid = self._cookie("cv_req")
+            req = CV_REQUESTS.get(rid or "")
+            if req and req["status"] == "approved":
+                return self._cv_serve_pdf()
+            return self._send_json({"status": req["status"] if req else "none",
+                                    "error": "CV verrouillé : demande en attente d'approbation ou non enregistrée"}, 403)
+        if path in ("/api/cv/approve", "/api/cv/deny"):
+            token = query.get("token", [""])[0]
+            rid = query.get("id", [""])[0]
+            if not hmac.compare_digest(token, ADMIN_TOKEN):
+                return self._send_html("<h1>403</h1><p>Token admin invalide.</p>", 403)
+            req = CV_REQUESTS.get(rid)
+            if not req:
+                return self._send_html("<h1>404</h1><p>Demande inconnue (redémarrage du serveur ?).</p>", 404)
+            req["status"] = "approved" if path.endswith("approve") else "rejected"
+            save_cv_requests()
+            notify(f"✅ CV {'approuvé' if req['status']=='approved' else 'refusé'} pour {req.get('email')} ({req.get('name') or '-'}, {req.get('company') or '-'})")
+            ok = req["status"] == "approved"
+            return self._send_html(
+                f"<h1>{'✅ Demande approuvée' if ok else '❌ Demande refusée'}</h1>"
+                f"<p>{req.get('email')} - {req.get('name') or ''} {req.get('company') or ''}</p>"
+                f"<p>Le visiteur peut maintenant télécharger le CV depuis le portfolio.</p>")
+        if path == "/api/cv/requests":
+            token = query.get("token", [""])[0]
+            if not hmac.compare_digest(token, ADMIN_TOKEN):
+                return self._send_json({"error": "unauthorized"}, 403)
+            out = [{k: v for k, v in r.items() if k != "download_token"} for r in CV_REQUESTS.values()]
+            return self._send_json({"requests": sorted(out, key=lambda r: r.get("created", 0), reverse=True)})
         if path.startswith("/data/"):
             full = self._safe_path(DATA_DIR, path[len("/data/"):])
             if full and os.path.isfile(full):
@@ -242,6 +381,39 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?", 1)[0]
+        if path == "/api/cv/request":
+            if not cv_rate_ok(self.client_address[0]):
+                return self._send_json({"error": "trop de demandes, réessaie dans une minute."}, 429)
+            try:
+                length = int(self.headers.get("Content-Length", 0))
+                payload = json.loads(self.rfile.read(length).decode("utf-8") or "{}")
+            except Exception:
+                return self._send_json({"error": "invalid json body"}, 400)
+            email = str(payload.get("email", "")).strip()[:200]
+            name = str(payload.get("name", "")).strip()[:100]
+            company = str(payload.get("company", "")).strip()[:100]
+            if not EMAIL_RE.match(email):
+                return self._send_json({"error": "email invalide"}, 400)
+            rid = uuid.uuid4().hex[:16]
+            CV_REQUESTS[rid] = {"id": rid, "email": email, "name": name, "company": company,
+                                "status": "pending", "created": time.time(),
+                                "download_token": secrets.token_urlsafe(24)}
+            save_cv_requests()
+            base = self._base_url()
+            notify(f"📄 Demande de téléchargement du CV\n"
+                   f"Email : {email}\nNom : {name or '-'}   Société : {company or '-'}\n\n"
+                   f"✅ Approuver : {base}/api/cv/approve?token={ADMIN_TOKEN}&id={rid}\n"
+                   f"❌ Refuser   : {base}/api/cv/deny?token={ADMIN_TOKEN}&id={rid}")
+            body = json.dumps({"status": "pending", "id": rid,
+                               "message": "Demande envoyée à Ahmed. Reclique sur le bouton CV dès approbation."},
+                              ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Set-Cookie", f"cv_req={rid}; Path=/; HttpOnly; SameSite=Lax")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path != "/api/chat":
             return self._send_json({"error": "not found"}, 404)
         if not _rate_ok(self.client_address[0]):
@@ -270,4 +442,7 @@ if __name__ == "__main__":
         print(f"Portfolio sur http://localhost:{PORT}  (LLM: {LLM_PROVIDER}/{LLM_MODEL})")
     else:
         print(f"Portfolio sur http://localhost:{PORT}  (LLM: désactivé - mode RAG local gratuit)")
+    print(f"CV en téléchargement contrôlé : {CV_PATH} ({'présent' if os.path.isfile(CV_PATH) else 'ABSENT - définir CV_PATH / Secret File Render'})")
+    if _generated_admin_token:
+        print(f"ADMIN_TOKEN généré (à définir en env sur Render) : {_generated_admin_token}")
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

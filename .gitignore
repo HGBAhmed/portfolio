@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 .env
 .DS_Store
+# CV non versionné : servi uniquement via l'endpoint contrôlé /api/cv/download
+# (sur Render : l'ajouter via "Secret Files")
+private/
+data/cv-requests.json

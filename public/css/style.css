@@ -209,6 +209,15 @@ img { max-width: 100%; }
 .site-footer { border-top: 1px solid var(--card-border); padding: 24px 0; }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; flex-wrap: wrap; }
 
+/* ---------- Modale CV ---------- */
+#cv-form { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+#cv-form input {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 10px;
+  padding: 11px 14px; color: var(--text); font-size: 0.92rem; outline: none;
+}
+#cv-form input:focus { border-color: var(--accent); }
+.cv-status { margin-top: 12px; font-size: 0.88rem; color: var(--accent-2); min-height: 1.2em; }
+
 /* ---------- Chatbot ---------- */
 .chat-fab {
   position: fixed; right: 22px; bottom: 22px; z-index: 90;
