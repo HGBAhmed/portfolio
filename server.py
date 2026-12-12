@@ -1,13 +1,31 @@
-"""Portfolio d'Ahmed Hadi Goni Boulama — serveur zéro dépendance (bibliothèque standard uniquement).
+"""Portfolio d'Ahmed Boulama - serveur zéro dépendance (bibliothèque standard uniquement).
 
 Sert le site statique (public/) et l'API du chatbot :
   POST /api/chat  {"message": "...", "lang": "fr"|"en"}  -> {"answer", "sources", "lang", "mode"}
-  GET  /api/health -> {"status": "ok"}
+  GET  /api/health -> {"status": "ok", "llm": bool, "provider": ..., "model": ...}
 
 Modes du chatbot :
   - par défaut : RAG local (rag.py), 100% gratuit, aucune clé requise ;
-  - si la variable d'environnement MISTRAL_API_KEY est définie : les meilleures fiches
-    de la base de connaissances sont envoyées comme contexte à un modèle Mistral.
+  - si une clé LLM est fournie en variable d'environnement : les meilleures fiches
+    de la base de connaissances sont envoyées comme contexte au modèle (RAG "grounded").
+
+Providers LLM supportés (variable LLM_PROVIDER) :
+  - gemini     : Google AI Studio, tier GRATUIT sans carte (https://aistudio.google.com -> API keys)
+                 modèle par défaut : gemini-2.5-flash
+  - groq       : tier gratuit sans carte (https://console.groq.com), clé gsk_...
+                 modèle par défaut : llama-3.3-70b-versatile
+  - openrouter : modèles ":free" (https://openrouter.ai), clé gratuite
+                 modèle par défaut : google/gemini-2.5-flash-lite:free
+  - mistral    : payant, crédits La Plateforme (https://console.mistral.ai)
+                 modèle par défaut : mistral-small-latest
+
+Variables d'environnement :
+  LLM_PROVIDER  gemini | groq | openrouter | mistral
+  LLM_API_KEY   la clé du provider (JAMAIS dans le repo : Render -> Environment, variable secrète)
+  LLM_MODEL     modèle (optionnel, défaut selon provider)
+  MISTRAL_API_KEY / MISTRAL_MODEL  rétrocompatibilité (active le provider mistral)
+
+Si l'appel LLM échoue, le serveur retombe automatiquement sur la réponse RAG locale.
 
 Lancement :  python server.py   (PORT env utilisé par Render, 8000 en local)
 """
@@ -26,8 +44,29 @@ PUBLIC_DIR = os.path.join(BASE_DIR, "public")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 PORT = int(os.environ.get("PORT", "8000"))
 
-MISTRAL_API_KEY = os.environ.get("MISTRAL_API_KEY", "").strip()
-MISTRAL_MODEL = os.environ.get("MISTRAL_MODEL", "mistral-small-latest")
+# ---------- Configuration LLM ----------
+LLM_PROVIDER = os.environ.get("LLM_PROVIDER", "").strip().lower()
+LLM_API_KEY = os.environ.get("LLM_API_KEY", "").strip()
+LLM_MODEL = os.environ.get("LLM_MODEL", "").strip()
+# Rétrocompatibilité : MISTRAL_API_KEY seul active le provider mistral
+if not LLM_API_KEY and os.environ.get("MISTRAL_API_KEY", "").strip():
+    LLM_PROVIDER = LLM_PROVIDER or "mistral"
+    LLM_API_KEY = os.environ["MISTRAL_API_KEY"].strip()
+    LLM_MODEL = LLM_MODEL or os.environ.get("MISTRAL_MODEL", "").strip()
+
+DEFAULT_MODELS = {
+    "gemini": "gemini-2.5-flash",
+    "groq": "llama-3.3-70b-versatile",
+    "openrouter": "google/gemini-2.5-flash-lite:free",
+    "mistral": "mistral-small-latest",
+}
+if LLM_API_KEY and not LLM_PROVIDER:
+    LLM_PROVIDER = "mistral"
+LLM_MODEL = LLM_MODEL or DEFAULT_MODELS.get(LLM_PROVIDER, "")
+LLM_ENABLED = bool(LLM_API_KEY and LLM_PROVIDER in DEFAULT_MODELS)
+if LLM_API_KEY and LLM_PROVIDER not in DEFAULT_MODELS:
+    print(f"ATTENTION: LLM_PROVIDER inconnu '{LLM_PROVIDER}' (attendu: {', '.join(DEFAULT_MODELS)}) - mode RAG local")
+    LLM_ENABLED = False
 
 rag = RAGEngine()
 
@@ -45,9 +84,9 @@ MIME = {
     ".woff2": "font/woff2",
 }
 
-# Rate limiting simple : 30 requêtes / minute / IP sur /api/chat
+# Rate limiting simple par IP sur /api/chat : on se cale sous les limites gratuites des providers
 _RATE = {}
-_RATE_LIMIT = 30
+_RATE_LIMIT = 15 if LLM_ENABLED else 30   # req/min/IP
 _RATE_WINDOW = 60
 
 
@@ -62,49 +101,82 @@ def _rate_ok(ip):
     return True
 
 
-def call_mistral(query, lang, context):
-    """Appelle l'API Mistral avec la base de connaissances comme contexte (RAG)."""
-    system = {
-        "fr": (
-            "Tu es l'assistant IA du portfolio d'Ahmed Hadi Goni Boulama. "
-            "Réponds UNIQUEMENT à partir du contexte fourni ci-dessous (base de connaissances). "
-            "Si le contexte ne contient pas la réponse, dis-le honnêtement et propose de contacter Ahmed par email. "
-            "Réponds en français, de façon concise, naturelle et professionnelle (2-5 phrases)."
-        ),
-        "en": (
-            "You are the AI assistant of Ahmed Hadi Goni Boulama's portfolio. "
-            "Answer ONLY from the context provided below (knowledge base). "
-            "If the context does not contain the answer, say so honestly and suggest emailing Ahmed. "
-            "Answer in English, concise, natural and professional (2-5 sentences)."
-        ),
-    }[lang]
-    payload = {
-        "model": MISTRAL_MODEL,
-        "messages": [
-            {"role": "system", "content": system},
-            {"role": "user", "content": f"Contexte (base de connaissances) :\n{context}\n\nQuestion du visiteur : {query}"},
-        ],
-        "temperature": 0.3,
-        "max_tokens": 400,
-    }
-    req = urllib.request.Request(
-        "https://api.mistral.ai/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {MISTRAL_API_KEY}"},
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    return data["choices"][0]["message"]["content"].strip()
+SYSTEM_PROMPTS = {
+    "fr": (
+        "Tu es l'assistant IA du portfolio d'Ahmed Boulama. "
+        "Réponds UNIQUEMENT à partir du contexte fourni ci-dessous (base de connaissances). "
+        "Si le contexte ne contient pas la réponse, dis-le honnêtement et propose de contacter Ahmed par email. "
+        "Réponds en français, de façon concise, naturelle et professionnelle (2-5 phrases)."
+    ),
+    "en": (
+        "You are the AI assistant of Ahmed Boulama's portfolio. "
+        "Answer ONLY from the context provided below (knowledge base). "
+        "If the context does not contain the answer, say so honestly and suggest emailing Ahmed. "
+        "Answer in English, concise, natural and professional (2-5 sentences)."
+    ),
+}
+
+
+def _post_json(url, payload, headers, timeout=25):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"),
+                                 headers={**headers, "Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def call_llm(query, lang, context):
+    """Appelle le provider LLM configuré avec la base de connaissances comme contexte."""
+    system = SYSTEM_PROMPTS[lang]
+    user_msg = f"Contexte (base de connaissances) :\n{context}\n\nQuestion du visiteur : {query}"
+    p = LLM_PROVIDER
+
+    if p == "gemini":
+        # API Generative Language : clé en query param, prompt système + question en un tour user
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{LLM_MODEL}:generateContent?key={LLM_API_KEY}"
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": f"{system}\n\n{user_msg}"}]}],
+            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 400},
+        }
+        data = _post_json(url, payload, {})
+        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+
+    if p == "mistral":
+        url = "https://api.mistral.ai/v1/chat/completions"
+        payload = {
+            "model": LLM_MODEL,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_msg}],
+            "temperature": 0.3,
+            "max_tokens": 400,
+        }
+        data = _post_json(url, payload, {"Authorization": f"Bearer {LLM_API_KEY}"})
+        return data["choices"][0]["message"]["content"].strip()
+
+    if p in ("groq", "openrouter"):  # API compatible OpenAI
+        url = ("https://api.groq.com/openai/v1/chat/completions" if p == "groq"
+               else "https://openrouter.ai/api/v1/chat/completions")
+        payload = {
+            "model": LLM_MODEL,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user_msg}],
+            "temperature": 0.3,
+            "max_tokens": 400,
+        }
+        headers = {"Authorization": f"Bearer {LLM_API_KEY}"}
+        if p == "openrouter":
+            headers["HTTP-Referer"] = "https://github.com/HGBAhmed/portfolio"
+            headers["X-Title"] = "Portfolio Ahmed Boulama"
+        data = _post_json(url, payload, headers)
+        return data["choices"][0]["message"]["content"].strip()
+
+    raise ValueError(f"provider inconnu: {p}")
 
 
 def handle_chat(message, lang=None):
     lang = lang if lang in ("fr", "en") else detect_lang(message)
     local = rag.answer(message, lang=lang)
-    if MISTRAL_API_KEY and local["mode"] != "fallback":
+    if LLM_ENABLED and local["mode"] != "fallback":
         try:
             context = rag.contexts_for_llm(message, lang)
-            text = call_mistral(message, lang, context)
+            text = call_llm(message, lang, context)
             return {"answer": text, "sources": local["sources"], "lang": lang, "mode": "llm"}
         except Exception:
             pass  # retombe sur la réponse RAG locale
@@ -148,7 +220,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/api/health":
-            return self._send_json({"status": "ok", "llm": bool(MISTRAL_API_KEY)})
+            return self._send_json({"status": "ok", "llm": LLM_ENABLED, "provider": LLM_PROVIDER or None, "model": LLM_MODEL or None})
         if path.startswith("/data/"):
             full = self._safe_path(DATA_DIR, path[len("/data/"):])
             if full and os.path.isfile(full):
@@ -194,5 +266,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"Portfolio en ligne sur http://localhost:{PORT}  (LLM: {'activé' if MISTRAL_API_KEY else 'désactivé — mode RAG local'})")
+    if LLM_ENABLED:
+        print(f"Portfolio sur http://localhost:{PORT}  (LLM: {LLM_PROVIDER}/{LLM_MODEL})")
+    else:
+        print(f"Portfolio sur http://localhost:{PORT}  (LLM: désactivé - mode RAG local gratuit)")
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()

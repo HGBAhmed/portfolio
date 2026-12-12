@@ -60,43 +60,40 @@ Crée d'abord le repo (vide) sur GitHub : https://github.com/new → nom suggér
 en mode RAG local, sans coût. Le service gratuit s'endort après 15 min d'inactivité
 (le premier chargement prend ~30 s).
 
-## Activer le mode LLM (Mistral)
+## Activer le mode LLM (gratuit recommandé)
 
-1. **Créer la clé API** : connecte-toi sur [La Plateforme Mistral](https://console.mistral.ai)
-   (attention : l'abonnement Le Chat et la facturation API La Plateforme sont deux choses
-   séparées ; l'API est en crédits pay-as-you-go, une carte peut être demandée).
-   Va dans **API Keys** → **Create new key** → nomme-la `portfolio` → copie-la
-   immédiatement (affichée une seule fois, format longue chaîne aléatoire).
-2. **Ne la commit JAMAIS** : ne la colle dans aucun fichier du repo, ne la mets pas dans
-   le chat. Le serveur ne la lit que via la variable d'environnement `MISTRAL_API_KEY`
-   (`server.py` : `os.environ.get(...)`), et `render.yaml` déclare cette variable avec
-   `sync: false` (valeur à saisir uniquement dans le dashboard Render, jamais dans le YAML).
-   `.gitignore` exclut `.env`.
-3. **La définir sur Render** : dashboard → ton service → **Environment** → ajoute
-   `MISTRAL_API_KEY` en variable **secrete**, et éventuellement `MISTRAL_MODEL`
-   (voir ci-dessous). Redéploie.
-4. **Vérifier** : `GET /api/health` renvoie `{"llm": true}` et `POST /api/chat` renvoie
-   `"mode": "llm"`.
+Le chatbot fonctionne déjà sans clé (RAG local). Pour des réponses rédigées par un LLM,
+choisis UN provider et définis ses variables d'environnement **sur Render uniquement**
+(dashboard → service → Environment, variables **secrètes**) :
 
-**Modèle recommandé** : `mistral-small-latest` (Mistral Small 4) — ~0,15 $/1M tokens en
-entrée, 0,60 $/1M en sortie. Avec des contextes RAG courts et `max_tokens=400`, une
-conversation coûte quelques centimes de dollar au pire. C'est le défaut du projet
-(variable `MISTRAL_MODEL`). `mistral-medium-latest` est déprécié (oct. 2026) et
-`mistral-large-latest` est inutilement cher pour ce cas d'usage.
+| Provider | `LLM_PROVIDER` | Clé gratuite ? | Carte bancaire | Modèle par défaut | Limites gratuites (déc. 2026) |
+|---|---|---|---|---|---|
+| **Google AI Studio (recommandé)** | `gemini` | ✅ oui | ❌ non | `gemini-2.5-flash` | 15 req/min, 1 500 req/jour, 1M tokens/min |
+| Groq | `groq` | ✅ oui (`gsk_...`) | ❌ non | `llama-3.3-70b-versatile` | 10 req/min, 100 req/jour |
+| OpenRouter | `openrouter` | ✅ modèles `:free` | ❌ non | `google/gemini-2.5-flash-lite:free` | 20 req/min, 50 req/jour |
+| Mistral (payant) | `mistral` | ❌ crédits payants | ✅ souvent | `mistral-small-latest` | selon crédits achetés |
 
-**Protection contre les abus** (déjà en place + recommandé) :
-- limite de 30 requêtes/min/IP et messages plafonnés à 1000 caractères côté serveur ;
-- `max_tokens=400`, température 0,3, et un prompt système qui interdit au modèle de
-  répondre hors de la base de connaissances fournie ;
-- **plafond de dépenses** : dans la console Mistral → **Workspace → Usage/Limits**,
-  définis un budget mensuel max (ex : 5 $) pour qu'une utilisation malveillante ne
-  coûte jamais plus que ça ;
-- le plan gratuit Render s'endort après 15 min d'inactivité.
+Variables : `LLM_PROVIDER`, `LLM_API_KEY` (secrète), `LLM_MODEL` (optionnel).
+`MISTRAL_API_KEY`/`MISTRAL_MODEL` restent acceptés (rétrocompatibilité).
 
-**Test en local sans exposer la clé** (dans ton propre terminal, la clé reste chez toi) :
+**Obtenir une clé gratuite Gemini (recommandé)** :
+1. Connecte-toi avec un compte Google sur https://aistudio.google.com
+2. **Get API key** → **Create API key** (projet gratuit) → copie la clé (affichée une seule fois).
+3. Sur Render : `LLM_PROVIDER=gemini`, `LLM_API_KEY=<ta clé>` (secrète), `LLM_MODEL=gemini-2.5-flash` (déjà dans `render.yaml`).
+
+**Sécurité** : ne commit JAMAIS la clé (le serveur ne la lit que via `os.environ`,
+`render.yaml` utilise `sync: false`, `.env` est gitignoré). Personne ne peut la lire
+sur GitHub. Le serveur limite à 15 req/min/IP en mode LLM (sous les limites gratuites),
+plafonne les entrées à 1000 caractères et les sorties à 400 tokens, et le prompt système
+interdit au modèle de répondre hors base de connaissances. En cas d'erreur API, le chatbot
+retombe automatiquement sur le RAG local. Vérification : `GET /api/health` → `{"llm": true,
+"provider": "gemini", ...}` et `POST /api/chat` → `"mode": "llm"`.
+
+**Test en local sans exposer la clé** (dans ton propre terminal uniquement) :
 ```bash
-set MISTRAL_API_KEY=ta_cle        # Windows
-python server.py                   # le log indique "LLM: activé"
+set LLM_PROVIDER=gemini
+set LLM_API_KEY=ta_cle        # Windows - la clé reste sur ta machine
+python server.py               # le log indique "LLM: gemini/gemini-2.5-flash"
 ```
 
 ## Personnalisation rapide

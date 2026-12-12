@@ -1,5 +1,5 @@
-# Blueprint Render — déploiement en un clic depuis le dashboard Render
-# (New + → Blueprint → connecter le repo GitHub contenant ce dossier)
+# Blueprint Render - déploiement en un clic depuis le dashboard Render
+# (New + -> Blueprint -> connecter le repo GitHub contenant ce dossier)
 services:
   - type: web
     name: portfolio-ahmed
@@ -11,8 +11,13 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
-      # Optionnel : clé API Mistral pour un chatbot génératif (sinon RAG local 100% gratuit)
-      - key: MISTRAL_API_KEY
+      # ---- Chatbot en mode LLM (gratuit recommandé : gemini) ----
+      # Provider : gemini (gratuit, sans carte) | groq (gratuit) | openrouter (modèles :free) | mistral (payant)
+      - key: LLM_PROVIDER
+        value: gemini
+      # Clé API à saisir dans le dashboard Render (variable SECRÈTE, sync: false = jamais dans ce fichier)
+      - key: LLM_API_KEY
         sync: false
-      - key: MISTRAL_MODEL
-        value: mistral-small-latest
+      # Modèle (optionnel) : gemini-2.5-flash | llama-3.3-70b-versatile | google/gemini-2.5-flash-lite:free | mistral-small-latest
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
