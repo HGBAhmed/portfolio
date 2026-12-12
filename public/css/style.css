@@ -146,6 +146,7 @@ img { max-width: 100%; }
 .project-card p { color: var(--muted); font-size: 0.93rem; flex: 1; }
 .project-metrics { font-size: 0.85rem; color: var(--accent-2); font-weight: 600; }
 .project-card .chips .chip { font-size: 0.75rem; }
+.project-modal[hidden] { display: none; }
 .project-modal {
   position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
   background: rgba(4, 7, 18, 0.8); backdrop-filter: blur(6px); padding: 20px;
