@@ -45,10 +45,19 @@ Le PDF n'est **pas dans le repo** (`private/` est gitignoré) : sur Render, l'aj
 **Settings → Secret Files** (ex : `/etc/secrets/CV-Ahmed-Boulama.pdf`) puis définir
 `CV_PATH=/etc/secrets/CV-Ahmed-Boulama.pdf`.
 
-Notifications (gratuites, au choix) :
-- **ntfy.sh** (recommandé, 2 min) : installe l'app ntfy.sh, choisis un topic secret
-  (ex : `cv-ahmed-x7k2`), et définis `NTFY_TOPIC=cv-ahmed-x7k2` sur Render ;
-- **Telegram** : crée un bot via @BotFather, récupère `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID`.
+Notifications (gratuites, cumulables) — chaque canal configuré est utilisé :
+- **Email (SMTP)** : ex. Gmail → active la 2FA → "Mots de passe d'application" sur
+  myaccount.google.com → définis sur Render : `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`,
+  `SMTP_USER=ton@gmail.com`, `SMTP_PASSWORD=<mot de passe d'appli 16 caractères>` (secret),
+  `MAIL_TO=ahmedgoniboulama@gmail.com` ;
+- **Email via Resend** (100 mails/jour gratuits, sans domaine vérifié) : clé `RESEND_API_KEY`
+  sur https://resend.com (secret sur Render). En tier gratuit, l'envoi n'est possible que
+  vers l'email du compte Resend — donc réservé aux notifs vers toi, pas vers les visiteurs ;
+- **ntfy.sh** (push téléphone, 2 min) : app ntfy.sh + topic secret `NTFY_TOPIC=cv-ahmed-x7k2` ;
+- **Telegram** : `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (bot via @BotFather).
+
+Sans aucun canal configuré, les demandes restent dans les logs Render. À l'approbation,
+le **visiteur est aussi prévenu par email** (best effort, nécessite SMTP ou domaine Resend vérifié).
 
 Autres variables : `ADMIN_TOKEN` (généré et affiché dans les logs si absent — le définir
 en secret sur Render), `PUBLIC_URL` (ex : `https://portfolio-ahmed.onrender.com`, pour les

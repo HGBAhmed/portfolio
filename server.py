@@ -93,10 +93,20 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,100}@[^@\s]{1,100}\.[^@\s]{1,100}$")
 # Notification push (au choix, gratuits, sans carte) :
 #   NTFY_TOPIC=cv-ahmed-xxxx            -> notif sur l'app ntfy.sh (téléphone)
 #   TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID -> notif Telegram
+# Notification par EMAIL (au choix) :
+#   SMTP_HOST=smtp.gmail.com SMTP_PORT=587 SMTP_USER=... SMTP_PASSWORD=<mot de passe d'application>
+#   ou RESEND_API_KEY=re_... (Resend, 100 mails/jour gratuits) avec MAIL_FROM / MAIL_TO
 # Sans config : la demande est loguée (visible dans les logs Render) et listable via /api/cv/requests
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "").strip()
 TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+SMTP_HOST = os.environ.get("SMTP_HOST", "").strip()
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "587") or 587)
+SMTP_USER = os.environ.get("SMTP_USER", "").strip()
+SMTP_PASSWORD = os.environ.get("SMTP_PASSWORD", "").strip()
+RESEND_API_KEY = os.environ.get("RESEND_API_KEY", "").strip()
+MAIL_FROM = os.environ.get("MAIL_FROM", "").strip() or (f"Portfolio <{SMTP_USER}>" if SMTP_USER else "Portfolio <onboarding@resend.dev>")
+MAIL_TO = os.environ.get("MAIL_TO", "").strip() or "ahmedgoniboulama@gmail.com"
 
 try:
     with open(CV_REQUESTS_FILE, encoding="utf-8") as f:
@@ -113,25 +123,56 @@ def save_cv_requests():
         print("sauvegarde demandes CV impossible (disque éphémère ?) :", e)
 
 
-def notify(text):
-    """Envoie une notification push au propriétaire (ntfy.sh ou Telegram), sinon log."""
+def send_email(to, subject, text):
+    """Envoie un email via Resend (API) ou SMTP (Gmail, Outlook...). Lève une exception si non configuré."""
+    if RESEND_API_KEY:
+        _post_json("https://api.resend.com/emails",
+                   {"from": MAIL_FROM, "to": [to], "subject": subject, "text": text},
+                   {"Authorization": f"Bearer {RESEND_API_KEY}"})
+        return
+    if SMTP_HOST and SMTP_USER and SMTP_PASSWORD:
+        import smtplib
+        from email.message import EmailMessage
+        msg = EmailMessage()
+        msg["From"] = MAIL_FROM
+        msg["To"] = to
+        msg["Subject"] = subject
+        msg.set_content(text)
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as s:
+            s.starttls()
+            s.login(SMTP_USER, SMTP_PASSWORD)
+            s.send_message(msg)
+        return
+    raise RuntimeError("aucun canal email configuré (SMTP_* ou RESEND_API_KEY)")
+
+
+def notify(text, subject="Portfolio - demande de CV"):
+    """Envoie la notification au propriétaire sur chaque canal configuré (email, ntfy, telegram), sinon log."""
+    sent = False
+    try:
+        send_email(MAIL_TO, subject, text)
+        sent = True
+        print("notification email envoyée à", MAIL_TO)
+    except Exception as e:
+        print("email non envoyé:", e)
     if NTFY_TOPIC:
         try:
             req = urllib.request.Request(
                 f"https://ntfy.sh/{NTFY_TOPIC}", data=text.encode("utf-8"), method="POST",
-                headers={"Title": "Portfolio - demande de CV", "Tags": "briefcase", "Priority": "high"})
+                headers={"Title": subject, "Tags": "briefcase", "Priority": "high"})
             urllib.request.urlopen(req, timeout=10).read()
-            return
+            sent = True
         except Exception as e:
             print("ntfy erreur:", e)
     if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID:
         try:
             _post_json(f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
-                       {"chat_id": TELEGRAM_CHAT_ID, "text": text}, {})
-            return
+                       {"chat_id": TELEGRAM_CHAT_ID, "text": f"{subject}\n{text}"}, {})
+            sent = True
         except Exception as e:
             print("telegram erreur:", e)
-    print("NOTIFICATION (log Render):", text.replace("\n", " | "))
+    if not sent:
+        print("NOTIFICATION (log Render):", text.replace("\n", " | "))
 
 
 def cv_rate_ok(ip):
@@ -348,8 +389,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send_html("<h1>404</h1><p>Demande inconnue (redémarrage du serveur ?).</p>", 404)
             req["status"] = "approved" if path.endswith("approve") else "rejected"
             save_cv_requests()
-            notify(f"✅ CV {'approuvé' if req['status']=='approved' else 'refusé'} pour {req.get('email')} ({req.get('name') or '-'}, {req.get('company') or '-'})")
             ok = req["status"] == "approved"
+            notify(f"✅ CV {'approuvé' if ok else 'refusé'} pour {req.get('email')} ({req.get('name') or '-'}, {req.get('company') or '-'})")
+            # préviens aussi le demandeur par email (best effort)
+            if req.get("email"):
+                try:
+                    send_email(req["email"],
+                               "Accès au CV approuvé" if ok else "Accès au CV refusé",
+                               (f"Bonjour {req.get('name') or ''},\n\n"
+                                f"votre demande d'accès au CV d'Ahmed Boulama a été {'approuvée' if ok else 'refusée'}.\n"
+                                + (f"Retournez sur {self._base_url()} et recliquez sur « Télécharger mon CV » pour obtenir le PDF.\n\n" if ok else "")
+                                + "Ahmed Boulama"))
+                except Exception as e:
+                    print("email visiteur non envoyé:", e)
             return self._send_html(
                 f"<h1>{'✅ Demande approuvée' if ok else '❌ Demande refusée'}</h1>"
                 f"<p>{req.get('email')} - {req.get('name') or ''} {req.get('company') or ''}</p>"

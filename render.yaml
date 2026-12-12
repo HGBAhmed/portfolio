@@ -21,3 +21,30 @@ services:
       # Modèle (optionnel) : gemini-2.5-flash | llama-3.3-70b-versatile | google/gemini-2.5-flash-lite:free | mistral-small-latest
       - key: LLM_MODEL
         value: gemini-2.5-flash
+      # ---- Notifications de demandes de CV (email et/ou push) ----
+      # Email destinataire des demandes de CV :
+      - key: MAIL_TO
+        value: ahmedgoniboulama@gmail.com
+      # Option A - SMTP (ex: Gmail avec mot de passe d'application) : définir SMTP_HOST/PORT/USER/PASSWORD en secrets
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      # Option B - Resend (100 mails/jour gratuits) :
+      - key: RESEND_API_KEY
+        sync: false
+      # Option C - push ntfy.sh (app gratuite) :
+      - key: NTFY_TOPIC
+        sync: false
+      # Accès admin CV + URL publique (liens approuver/refuser) :
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      # CV en Secret File Render, ex: /etc/secrets/CV-Ahmed-Boulama.pdf
+      - key: CV_PATH
+        sync: false
