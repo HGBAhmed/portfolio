@@ -367,7 +367,17 @@ class Handler(BaseHTTPRequestHandler):
         path, _, qs = self.path.partition("?")
         query = urllib.parse.parse_qs(qs)
         if path == "/api/health":
-            return self._send_json({"status": "ok", "llm": LLM_ENABLED, "provider": LLM_PROVIDER or None, "model": LLM_MODEL or None, "cv_gated": True})
+            return self._send_json({
+                "status": "ok",
+                "llm": LLM_ENABLED, "provider": LLM_PROVIDER or None, "model": LLM_MODEL or None,
+                "cv_gated": True,
+                "notify": {
+                    "email_smtp": bool(SMTP_HOST and SMTP_USER and SMTP_PASSWORD),
+                    "resend": bool(RESEND_API_KEY),
+                    "ntfy": bool(NTFY_TOPIC),
+                    "telegram": bool(TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID),
+                },
+            })
         if path == "/api/cv/status":
             rid = self._cookie("cv_req")
             req = CV_REQUESTS.get(rid or "")
