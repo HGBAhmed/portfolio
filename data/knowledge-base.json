@@ -1,0 +1,730 @@
+{
+  "meta": {
+    "owner": "Ahmed Boulama",
+    "fallback": {
+      "fr": "Je n'ai pas trouvé de réponse précise dans ma base de connaissances. Essaie de me demander mes projets, mon expérience, mes compétences, ma formation ou comment me contacter, ou écris-moi directement à ahmedgoniboulama@gmail.com.",
+      "en": "I couldn't find a precise answer in my knowledge base. Try asking about my projects, experience, skills, education or how to contact me, or email me directly at ahmedgoniboulama@gmail.com."
+    }
+  },
+  "entries": [
+    {
+      "id": "identity",
+      "tags": [
+        "qui es-tu",
+        "présentation",
+        "profil",
+        "qui",
+        "who are you",
+        "about",
+        "profile",
+        "intro",
+        "ahmed boulama"
+      ],
+      "q": {
+        "fr": [
+          "Qui es-tu ?",
+          "Présente-toi",
+          "Parle-moi de toi",
+          "Quel est ton profil ?"
+        ],
+        "en": [
+          "Who are you?",
+          "Tell me about yourself",
+          "What is your profile?",
+          "Introduce yourself"
+        ]
+      },
+      "a": {
+        "fr": "Je suis Ahmed Boulama, Data & AI Engineer junior, double diplômé de l'ECE Paris (Data & IA, 2024-2026) et de l'EMSI Rabat (Informatique & Réseaux, 2018-2023). En stage de fin d'études chez AI Builders (groupe Wavestone), j'ai déployé 15 agents IA en production en 6 mois. Je recherche un CDI à partir de février 2027. Basé à Paris.",
+        "en": "I am Ahmed Boulama, a junior Data & AI Engineer, with a double engineering degree from ECE Paris (Data & AI, 2024-2026) and EMSI Rabat (Computer Science & Networks, 2018-2023). During my end-of-studies internship at AI Builders (Wavestone group), I deployed 15 AI agents in production in 6 months. I am looking for a full-time position from February 2027. Based in Paris."
+      }
+    },
+    {
+      "id": "recherche",
+      "tags": [
+        "cdi",
+        "recherche",
+        "disponibilité",
+        "poste",
+        "job",
+        "looking for",
+        "available",
+        "hiring",
+        "février 2027",
+        "february 2027",
+        "contrat"
+      ],
+      "q": {
+        "fr": [
+          "Que recherches-tu ?",
+          "Tu cherches un CDI ?",
+          "Es-tu disponible ?",
+          "Quel poste vises-tu ?",
+          "Quand es-tu disponible ?"
+        ],
+        "en": [
+          "What are you looking for?",
+          "Are you looking for a full-time job?",
+          "When are you available?",
+          "What role are you targeting?",
+          "Are you available for hire?"
+        ]
+      },
+      "a": {
+        "fr": "Je recherche un CDI à partir de février 2027, à Paris ou en hybride, sur des missions de conception et déploiement d'agents IA, de solutions d'IA générative et de pipelines MLOps, en m'appuyant sur mon socle data engineering (batch, lakehouse, SQL, Spark, cloud). Mon stage de fin d'études se termine en novembre 2026.",
+        "en": "I am looking for a full-time position (CDI) from February 2027, in Paris or hybrid, on AI agent design and deployment, generative AI solutions and MLOps pipelines, backed by my data engineering foundation (batch, lakehouse, SQL, Spark, cloud). My end-of-studies internship ends in November 2026."
+      }
+    },
+    {
+      "id": "projets-overview",
+      "tags": [
+        "projets",
+        "projects",
+        "réalisations",
+        "portfolio",
+        "travaux",
+        "works",
+        "projets personnels"
+      ],
+      "q": {
+        "fr": [
+          "Quels sont tes projets ?",
+          "Montre-moi tes projets",
+          "Quels travaux as-tu réalisés ?",
+          "Présente tes réalisations",
+          "Parle-moi de tes projets personnels"
+        ],
+        "en": [
+          "What are your projects?",
+          "Show me your projects",
+          "What have you built?",
+          "List your projects",
+          "Tell me about your personal projects"
+        ]
+      },
+      "a": {
+        "fr": "Mes 4 projets personnels : 1) Orchestration multi-agents : un agent principal route chaque demande vers 4 agents spécialisés appuyés sur une base RAG (n8n, Claude API, Supabase pgvector) ; 2) Pipeline de données batch vers un entrepôt cloud avec transformations SQL testées, données prêtes pour l'IA (Apache Spark, SQL, dbt, Snowflake) ; 3) Lakehouse Medallion : logs transactionnels nettoyés et organisés pour l'analyse (Databricks, PySpark) ; 4) Pipeline MLOps : déploiement et ré-entraînement automatiques (AWS, Terraform, GitHub Actions). Demande-moi le détail d'un projet !",
+        "en": "My 4 personal projects: 1) Multi-agent orchestration: a main agent routes each request to 4 specialized agents backed by a RAG base (n8n, Claude API, Supabase pgvector); 2) Batch data pipeline to a cloud warehouse with tested SQL transformations, AI-ready data (Apache Spark, SQL, dbt, Snowflake); 3) Medallion Lakehouse: transactional logs cleaned and organized for analysis (Databricks, PySpark); 4) MLOps pipeline: automatic deployment and retraining (AWS, Terraform, GitHub Actions). Ask me for details on any project!"
+      }
+    },
+    {
+      "id": "experience-overview",
+      "tags": [
+        "expériences",
+        "experience",
+        "stages",
+        "internships",
+        "parcours",
+        "career",
+        "jobs"
+      ],
+      "q": {
+        "fr": [
+          "Quelles sont tes expériences ?",
+          "Parle-moi de ton expérience professionnelle",
+          "Quels stages as-tu faits ?",
+          "Ton parcours ?"
+        ],
+        "en": [
+          "What is your experience?",
+          "Tell me about your work experience",
+          "What internships have you done?",
+          "Your career so far?"
+        ]
+      },
+      "a": {
+        "fr": "Quatre expériences : AI Builders (groupe Wavestone, juin-nov. 2026, Analyste Data & IA : 15 agents IA en production, fine-tuning de LLM) ; Sensoft (mai-août 2025, Développeur Back-end : pipeline de vérification d'identité, 100+ vérifications/jour) ; 3D Smart Factory (fév.-juin 2023, Ingénieur Data & ML : agent d'analyse de scans dentaires 3D, 92 % de concordance) ; Orsys Communication (juil.-août 2022, Full Stack : app de suivi de documents en temps réel). Demande-moi le détail d'une expérience !",
+        "en": "Four experiences: AI Builders (Wavestone group, Jun-Nov 2026, Data & AI Analyst: 15 AI agents in production, LLM fine-tuning); Sensoft (May-Aug 2025, Back-end Developer: identity verification pipeline, 100+ verifications/day); 3D Smart Factory (Feb-Jun 2023, Data & ML Engineer: 3D dental scan analysis agent, 92% agreement); Orsys Communication (Jul-Aug 2022, Full Stack: real-time document tracking app). Ask me for details on any of them!"
+      }
+    },
+    {
+      "id": "exp-ai-builders",
+      "tags": [
+        "ai builders",
+        "wavestone",
+        "stage 2026",
+        "agents ia",
+        "copilot studio",
+        "power automate",
+        "expérience",
+        "experience",
+        "fine-tuning",
+        "15 agents"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton stage chez AI Builders",
+          "Qu'as-tu fait chez Wavestone ?",
+          "Ton expérience la plus récente ?",
+          "Fine-tuning de modèles ?",
+          "Combien d'agents déployés ?"
+        ],
+        "en": [
+          "Tell me about your internship at AI Builders",
+          "What did you do at Wavestone?",
+          "Your most recent experience?",
+          "Model fine-tuning?",
+          "How many agents did you deploy?"
+        ]
+      },
+      "a": {
+        "fr": "Chez AI Builders (groupe Wavestone), stage de fin d'études juin-nov. 2026 : 15 agents IA déployés en production en 6 mois. 4 agents pour la direction financière d'une holding (comptes rendus, notes d'orateur, alertes Excel, traduction) : 12 h/semaine économisées (Copilot Studio, Power Automate, Python). 10 agents conversationnels de recensement pour un assureur, connectés à une base RAG, API + BDD + hébergement de bout en bout (FastAPI, Supabase, Render). Un agent de comptes rendus depuis les enregistrements Teams pour 3 clients, intégré à Microsoft 365 : 8 min au lieu de 1 h. Et le fine-tuning de 3 modèles open-source (Qwen3, Gemma 4, Ministral 3) : 92 % de bonnes réponses contre 77 % pour GPT-5.4 mini, modèles plus légers et moins coûteux (Unsloth, PEFT).",
+        "en": "At AI Builders (Wavestone group), end-of-studies internship Jun-Nov 2026: 15 AI agents deployed in production in 6 months. 4 agents for a holding's finance department (reports, speaker notes, Excel alerts, translation): 12 hours/week saved (Copilot Studio, Power Automate, Python). 10 conversational census agents for an insurer, connected to a RAG database, with API, database and hosting end to end (FastAPI, Supabase, Render). A meeting-report agent from Teams recordings for 3 clients, integrated into Microsoft 365: 8 min instead of 1 hour. And fine-tuning of 3 open-source models (Qwen3, Gemma 4, Ministral 3): 92% good answers vs 77% for GPT-5.4 mini, lighter and cheaper models (Unsloth, PEFT)."
+      }
+    },
+    {
+      "id": "finetuning",
+      "tags": [
+        "fine-tuning",
+        "qwen3",
+        "gemma",
+        "ministral",
+        "unsloth",
+        "peft",
+        "qlora",
+        "llm",
+        "92%",
+        "gpt-5.4"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton fine-tuning de LLM",
+          "Qwen3, Gemma, Ministral ?",
+          "Quels résultats sur le fine-tuning ?",
+          "92 % de bonnes réponses ?"
+        ],
+        "en": [
+          "Tell me about your LLM fine-tuning",
+          "Qwen3, Gemma, Ministral?",
+          "What results did you get?",
+          "92% good answers?"
+        ]
+      },
+      "a": {
+        "fr": "Chez AI Builders, j'ai fine-tuné 3 modèles de langage open-source (Qwen3, Gemma 4, Ministtral 3) avec Unsloth et PEFT (QLoRA) : 92 % de bonnes réponses contre 77 % pour GPT-5.4 mini, avec des modèles plus légers et moins coûteux à héberger.",
+        "en": "At AI Builders, I fine-tuned 3 open-source language models (Qwen3, Gemma 4, Ministtral 3) with Unsloth and PEFT (QLoRA): 92% good answers vs 77% for GPT-5.4 mini, with lighter and cheaper models to host."
+      }
+    },
+    {
+      "id": "exp-sensoft",
+      "tags": [
+        "sensoft",
+        "stage 2025",
+        "ocr",
+        "reconnaissance faciale",
+        "vérification identité",
+        "micronaut",
+        "experience"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton stage chez Sensoft",
+          "Qu'as-tu fait chez Sensoft ?",
+          "OCR, reconnaissance faciale ?"
+        ],
+        "en": [
+          "Tell me about your internship at Sensoft",
+          "What did you do at Sensoft?",
+          "OCR, facial recognition?"
+        ]
+      },
+      "a": {
+        "fr": "Chez Sensoft (mai-août 2025, Développeur Back-end) : pipeline de vérification d'identité en microservices, lecture automatique des pièces d'identité (OCR) et contrôle par reconnaissance faciale, 100+ vérifications par jour. Java Micronaut, Python, stockage sécurisé PostgreSQL.",
+        "en": "At Sensoft (May-Aug 2025, Back-end Developer): microservice identity verification pipeline, automatic ID document reading (OCR) and facial recognition checks, 100+ verifications per day. Java Micronaut, Python, secure PostgreSQL storage."
+      }
+    },
+    {
+      "id": "exp-3dsmartfactory",
+      "tags": [
+        "3d smart factory",
+        "dentaire",
+        "scans 3d",
+        "pytorch",
+        "92%",
+        "agent",
+        "stage 2023"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de 3D Smart Factory",
+          "Ton stage de 2023 ?",
+          "Agent d'analyse de scans dentaires ?"
+        ],
+        "en": [
+          "Tell me about 3D Smart Factory",
+          "Your 2023 internship?",
+          "Dental scan analysis agent?"
+        ]
+      },
+      "a": {
+        "fr": "Chez 3D Smart Factory (fév.-juin 2023, Ingénieur Data & ML) : déploiement d'un agent d'analyse automatique des scans dentaires 3D avec 92 % de concordance avec les analyses des experts (PyTorch), puis mise en production du modèle via une API FastAPI intégrée aux applications existantes de l'entreprise.",
+        "en": "At 3D Smart Factory (Feb-Jun 2023, Data & ML Engineer): deployed an automatic 3D dental scan analysis agent with 92% agreement with expert analyses (PyTorch), then put the model into production via a FastAPI API integrated into the company's existing applications."
+      }
+    },
+    {
+      "id": "exp-orsys",
+      "tags": [
+        "orsys",
+        "full stack",
+        "vert.x",
+        "react",
+        "firebase",
+        "stage 2022",
+        "suivi de documents"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton stage chez Orsys",
+          "Vert.x, React, Firebase ?",
+          "Ton premier stage ?"
+        ],
+        "en": [
+          "Tell me about your internship at Orsys",
+          "Vert.x, React, Firebase?",
+          "Your first internship?"
+        ]
+      },
+      "a": {
+        "fr": "Chez Orsys Communication (juillet-août 2022, Développeur Full Stack) : application web responsive de suivi de documents en temps réel, avec statut et avancement mis à jour instantanément, développée avec Vert.x (Java) et React, authentification et stockage Firebase.",
+        "en": "At Orsys Communication (Jul-Aug 2022, Full Stack Developer): responsive web app for real-time document tracking, with status and progress updated instantly, built with Vert.x (Java) and React, Firebase authentication and storage."
+      }
+    },
+    {
+      "id": "skills-agents",
+      "tags": [
+        "agents ia",
+        "ia générative",
+        "llm",
+        "rag",
+        "mcp",
+        "n8n",
+        "langchain",
+        "claude api",
+        "copilot studio",
+        "compétences",
+        "skills"
+      ],
+      "q": {
+        "fr": [
+          "Quelles sont tes compétences en agents IA ?",
+          "RAG, MCP, n8n ?",
+          "Quels outils IA maîtrises-tu ?",
+          "Copilot Studio, Power Automate ?"
+        ],
+        "en": [
+          "What are your AI agent skills?",
+          "RAG, MCP, n8n?",
+          "What AI tools do you know?",
+          "Copilot Studio, Power Automate?"
+        ]
+      },
+      "a": {
+        "fr": "Agents & IA générative : agents IA en production, architectures multi-agents, RAG, MCP, context engineering, Claude API, LangChain, n8n, Copilot Studio, Power Automate. AI harness : Claude Code, Cursor, Kilo Code. J'ai déployé 15 agents en production chez des clients (finance, assurance).",
+        "en": "Agents & Generative AI: production AI agents, multi-agent architectures, RAG, MCP, context engineering, Claude API, LangChain, n8n, Copilot Studio, Power Automate. AI harness: Claude Code, Cursor, Kilo Code. I deployed 15 agents in production for clients (finance, insurance)."
+      }
+    },
+    {
+      "id": "skills-data",
+      "tags": [
+        "data engineering",
+        "spark",
+        "sql",
+        "dbt",
+        "snowflake",
+        "databricks",
+        "supabase",
+        "batch",
+        "lakehouse"
+      ],
+      "q": {
+        "fr": [
+          "Data engineering ?",
+          "Spark, SQL, dbt, Snowflake ?",
+          "Quelles compétences data ?",
+          "Lakehouse, batch ?"
+        ],
+        "en": [
+          "Data engineering?",
+          "Spark, SQL, dbt, Snowflake?",
+          "What data skills do you have?",
+          "Lakehouse, batch?"
+        ]
+      },
+      "a": {
+        "fr": "Data engineering : Apache Spark, PySpark, SQL, dbt, Snowflake, Databricks, Supabase, batch processing. J'ai construit un pipeline batch vers un entrepôt cloud (données prêtes pour l'IA) et un lakehouse Medallion sur Databricks pour nettoyer et organiser des logs transactionnels.",
+        "en": "Data engineering: Apache Spark, PySpark, SQL, dbt, Snowflake, Databricks, Supabase, batch processing. I built a batch pipeline to a cloud warehouse (AI-ready data) and a Medallion lakehouse on Databricks to clean and organize transactional logs."
+      }
+    },
+    {
+      "id": "skills-ml",
+      "tags": [
+        "machine learning",
+        "ml",
+        "pytorch",
+        "tensorflow",
+        "scikit-learn",
+        "fine-tuning",
+        "peft",
+        "unsloth",
+        "évaluation"
+      ],
+      "q": {
+        "fr": [
+          "Quelles sont tes compétences ML ?",
+          "PyTorch, TensorFlow, scikit-learn ?",
+          "Fine-tuning QLoRA / PEFT ?"
+        ],
+        "en": [
+          "What are your ML skills?",
+          "PyTorch, TensorFlow, scikit-learn?",
+          "QLoRA / PEFT fine-tuning?"
+        ]
+      },
+      "a": {
+        "fr": "Machine learning : fine-tuning QLoRA / PEFT avec Unsloth, PyTorch, TensorFlow, Scikit-learn, évaluation F1 et Dice. J'ai notamment fine-tuné des LLM open-source (92 % de bonnes réponses) et déployé un modèle de vision 3D dentaire (92 % de concordance avec les experts).",
+        "en": "Machine learning: QLoRA / PEFT fine-tuning with Unsloth, PyTorch, TensorFlow, Scikit-learn, F1 and Dice evaluation. I notably fine-tuned open-source LLMs (92% good answers) and deployed a 3D dental vision model (92% agreement with experts)."
+      }
+    },
+    {
+      "id": "skills-mlops",
+      "tags": [
+        "mlops",
+        "observabilité",
+        "langfuse",
+        "grafana",
+        "docker",
+        "terraform",
+        "ci/cd",
+        "aws",
+        "gcp",
+        "azure",
+        "cloud"
+      ],
+      "q": {
+        "fr": [
+          "MLOps, cloud, observabilité ?",
+          "AWS, GCP, Azure ?",
+          "Terraform, Docker, CI/CD ?",
+          "Langfuse, Grafana ?"
+        ],
+        "en": [
+          "MLOps, cloud, observability?",
+          "AWS, GCP, Azure?",
+          "Terraform, Docker, CI/CD?",
+          "Langfuse, Grafana?"
+        ]
+      },
+      "a": {
+        "fr": "MLOps & observabilité : Langfuse, Grafana, Docker, Terraform, GitHub Actions CI/CD, AWS, GCP, Azure ML. J'ai mis en place un pipeline MLOps avec déploiement et ré-entraînement automatiques (AWS, Terraform, GitHub Actions), et je déploie aussi des agents sur Render avec Supabase.",
+        "en": "MLOps & observability: Langfuse, Grafana, Docker, Terraform, GitHub Actions CI/CD, AWS, GCP, Azure ML. I set up an MLOps pipeline with automatic deployment and retraining (AWS, Terraform, GitHub Actions), and I also deploy agents on Render with Supabase."
+      }
+    },
+    {
+      "id": "skills-dev",
+      "tags": [
+        "développement",
+        "python",
+        "fastapi",
+        "java",
+        "react",
+        "backend",
+        "full stack",
+        "api rest",
+        "postgresql"
+      ],
+      "q": {
+        "fr": [
+          "Quels langages de programmation ?",
+          "Python, FastAPI, Java, React ?",
+          "Développement back-end ?",
+          "Full stack ?"
+        ],
+        "en": [
+          "Which programming languages?",
+          "Python, FastAPI, Java, React?",
+          "Back-end development?",
+          "Full stack?"
+        ]
+      },
+      "a": {
+        "fr": "Développement : Python, FastAPI, API REST, PostgreSQL, Java (Micronaut, Vert.x), React, Firebase, Git. J'ai construit des microservices (vérification d'identité), des APIs d'inférence ML en production et des applications web full stack.",
+        "en": "Development: Python, FastAPI, REST APIs, PostgreSQL, Java (Micronaut, Vert.x), React, Firebase, Git. I built microservices (identity verification), ML inference APIs in production and full-stack web apps."
+      }
+    },
+    {
+      "id": "proj-multiagents",
+      "tags": [
+        "projet",
+        "multi-agents",
+        "orchestration",
+        "n8n",
+        "claude api",
+        "pgvector",
+        "supabase",
+        "rag"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton projet d'orchestration multi-agents",
+          "n8n, Claude API ?",
+          "4 agents spécialisés ?"
+        ],
+        "en": [
+          "Tell me about your multi-agent orchestration project",
+          "n8n, Claude API?",
+          "4 specialized agents?"
+        ]
+      },
+      "a": {
+        "fr": "Projet personnel d'orchestration multi-agents : un agent principal (n8n) analyse chaque demande, la route vers l'un de 4 agents spécialisés, appuyés sur une base de connaissances RAG (Supabase pgvector), avec des appels au modèle via la Claude API.",
+        "en": "Personal multi-agent orchestration project: a main agent (n8n) analyzes each request, routes it to one of 4 specialized agents backed by a RAG knowledge base (Supabase pgvector), with model calls via the Claude API."
+      }
+    },
+    {
+      "id": "proj-batch",
+      "tags": [
+        "projet",
+        "pipeline batch",
+        "spark",
+        "sql",
+        "dbt",
+        "snowflake",
+        "entrepôt cloud"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton pipeline de données batch",
+          "Spark, dbt, Snowflake ?"
+        ],
+        "en": [
+          "Tell me about your batch data pipeline",
+          "Spark, dbt, Snowflake?"
+        ]
+      },
+      "a": {
+        "fr": "Pipeline batch avec Apache Spark : chargement automatique dans un entrepôt cloud Snowflake, transformations SQL modélisées et testées avec dbt, pour livrer des données prêtes pour l'IA.",
+        "en": "Batch pipeline with Apache Spark: automatic loading into a Snowflake cloud warehouse, SQL transformations modeled and tested with dbt, delivering AI-ready data."
+      }
+    },
+    {
+      "id": "proj-lakehouse",
+      "tags": [
+        "projet",
+        "lakehouse",
+        "medallion",
+        "databricks",
+        "pyspark",
+        "logs transactionnels"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton lakehouse",
+          "Databricks, Medallion ?"
+        ],
+        "en": [
+          "Tell me about your lakehouse",
+          "Databricks, Medallion?"
+        ]
+      },
+      "a": {
+        "fr": "Lakehouse Medallion sur Databricks avec PySpark : logs transactionnels nettoyés et organisés en couches Bronze/Silver/Gold pour l'analyse.",
+        "en": "Medallion lakehouse on Databricks with PySpark: transactional logs cleaned and organized in Bronze/Silver/Gold layers for analysis."
+      }
+    },
+    {
+      "id": "proj-mlops",
+      "tags": [
+        "projet",
+        "mlops",
+        "aws",
+        "terraform",
+        "github actions",
+        "ci/cd",
+        "ré-entraînement"
+      ],
+      "q": {
+        "fr": [
+          "Parle-moi de ton pipeline MLOps",
+          "AWS, Terraform, GitHub Actions ?",
+          "Ré-entraînement automatique ?"
+        ],
+        "en": [
+          "Tell me about your MLOps pipeline",
+          "AWS, Terraform, GitHub Actions?",
+          "Automatic retraining?"
+        ]
+      },
+      "a": {
+        "fr": "Pipeline MLOps personnel : infrastructure AWS en Terraform (IaC), CI/CD GitHub Actions avec déploiement automatique et ré-entraînement automatique des modèles, pour un flux de production reproductible.",
+        "en": "Personal MLOps pipeline: AWS infrastructure in Terraform (IaC), GitHub Actions CI/CD with automatic deployment and automatic model retraining, for a reproducible production workflow."
+      }
+    },
+    {
+      "id": "formation",
+      "tags": [
+        "formation",
+        "études",
+        "ece",
+        "emsi",
+        "diplôme",
+        "education",
+        "school",
+        "degree",
+        "background",
+        "certifications",
+        "aws academy",
+        "azure"
+      ],
+      "q": {
+        "fr": [
+          "Quelle est ta formation ?",
+          "Tes études ?",
+          "Où as-tu étudié ?",
+          "Ton diplôme ?",
+          "Tes certifications ?"
+        ],
+        "en": [
+          "What is your education?",
+          "Where did you study?",
+          "Your degree?",
+          "Your certifications?",
+          "What is your educational background?"
+        ]
+      },
+      "a": {
+        "fr": "Double diplôme d'ingénieur : ECE Paris, Data & IA (2024-2026), et EMSI Rabat, Informatique & Réseaux (2018-2023). Certifications : AWS Academy Cloud Architecting, AWS Academy Data Engineering, Azure Databricks & Spark.",
+        "en": "Double engineering degree: ECE Paris, Data & AI (2024-2026), and EMSI Rabat, Computer Science & Networks (2018-2023). Certifications: AWS Academy Cloud Architecting, AWS Academy Data Engineering, Azure Databricks & Spark."
+      }
+    },
+    {
+      "id": "langues",
+      "tags": [
+        "langues",
+        "anglais",
+        "français",
+        "toeic",
+        "languages",
+        "english",
+        "french"
+      ],
+      "q": {
+        "fr": [
+          "Quelles langues parles-tu ?",
+          "Ton niveau d'anglais ?",
+          "TOEIC ?"
+        ],
+        "en": [
+          "What languages do you speak?",
+          "Your English level?",
+          "TOEIC?"
+        ]
+      },
+      "a": {
+        "fr": "Français : langue maternelle. Anglais : B2, TOEIC 870/990.",
+        "en": "French: native. English: B2, TOEIC 870/990."
+      }
+    },
+    {
+      "id": "contact",
+      "tags": [
+        "contact",
+        "email",
+        "téléphone",
+        "telephone",
+        "linkedin",
+        "github",
+        "recruter",
+        "joindre",
+        "contacter",
+        "reach",
+        "hire",
+        "gmail"
+      ],
+      "q": {
+        "fr": [
+          "Comment te contacter ?",
+          "Comment puis-je te contacter ?",
+          "Ton email ?",
+          "Ton LinkedIn ?",
+          "Comment te joindre ?",
+          "Je veux te recruter",
+          "Donne-moi tes coordonnées"
+        ],
+        "en": [
+          "How can I contact you?",
+          "How do I reach you?",
+          "Your email?",
+          "Your LinkedIn?",
+          "I want to hire you",
+          "Give me your contact details",
+          "Contact info"
+        ]
+      },
+      "a": {
+        "fr": "Email : ahmedgoniboulama@gmail.com - Téléphone : 06 67 37 60 65 - LinkedIn : linkedin.com/in/ahmed-hadi-goni-boulama - GitHub : github.com/HGBAhmed. N'hésite pas à m'écrire pour un CDI à partir de février 2027 !",
+        "en": "Email: ahmedgoniboulama@gmail.com - Phone: +33 6 67 37 60 65 - LinkedIn: linkedin.com/in/ahmed-hadi-goni-boulama - GitHub: github.com/HGBAhmed. Feel free to reach out about a full-time position from February 2027!"
+      }
+    },
+    {
+      "id": "interets",
+      "tags": [
+        "centres d'intérêt",
+        "passions",
+        "hobbies",
+        "football",
+        "jeux vidéo",
+        "lecture",
+        "interests"
+      ],
+      "q": {
+        "fr": [
+          "Quels sont tes centres d'intérêt ?",
+          "Tes passions ?",
+          "Que fais-tu en dehors du travail ?"
+        ],
+        "en": [
+          "What are your hobbies?",
+          "Your interests?",
+          "What do you do outside work?"
+        ]
+      },
+      "a": {
+        "fr": "Football, jeux vidéo et lecture.",
+        "en": "Football, video games and reading."
+      }
+    },
+    {
+      "id": "forces",
+      "tags": [
+        "pourquoi toi",
+        "forces",
+        "points forts",
+        "valeur",
+        "why you",
+        "strengths",
+        "15 agents",
+        "production",
+        "hire you",
+        "we hire"
+      ],
+      "q": {
+        "fr": [
+          "Pourquoi te recruter ?",
+          "Quels sont tes points forts ?",
+          "Pourquoi toi plutôt qu'un autre ?",
+          "Pourquoi devrions-nous te recruter ?"
+        ],
+        "en": [
+          "Why hire you?",
+          "What are your strengths?",
+          "Why you over someone else?",
+          "Why should we hire you?"
+        ]
+      },
+      "a": {
+        "fr": "15 agents IA déployés en production en 6 mois chez des clients réels, avec des résultats mesurés (12 h/semaine économisées, comptes rendus en 8 min au lieu de 1 h, fine-tuning à 92 % de bonnes réponses). Double diplôme d'ingénieur, socle data engineering solide (Spark, SQL, dbt, Snowflake, lakehouse) et maîtrise du MLOps (Terraform, CI/CD, observabilité Langfuse/Grafana). Bilingue français/anglais (TOEIC 870).",
+        "en": "15 AI agents deployed in production in 6 months for real clients, with measured results (12 hours/week saved, reports in 8 min instead of 1 hour, fine-tuning at 92% good answers). Double engineering degree, strong data engineering foundation (Spark, SQL, dbt, Snowflake, lakehouse) and MLOps skills (Terraform, CI/CD, Langfuse/Grafana observability). Bilingual French/English (TOEIC 870)."
+      }
+    }
+  ]
+}

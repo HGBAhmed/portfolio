@@ -1,0 +1,214 @@
+{
+  "name": "Ahmed Boulama",
+  "initials": "AB",
+  "title": {
+    "fr": "Data & AI Engineer",
+    "en": "Data & AI Engineer"
+  },
+  "headline": {
+    "fr": "Agents IA, automatisation et data engineering : 15 agents déployés en production, de la conception à l'observabilité.",
+    "en": "AI agents, automation and data engineering: 15 agents deployed in production, from design to observability."
+  },
+  "location": "Paris, France",
+  "availability": {
+    "fr": "CDI à partir de février 2027 - stage de fin d'études juin-nov. 2026 chez AI Builders (groupe Wavestone)",
+    "en": "Full-time position from February 2027 - end-of-studies internship Jun-Nov 2026 at AI Builders (Wavestone group)"
+  },
+  "targetRoles": {
+    "fr": [
+      "Data & AI Engineer",
+      "Ingénieur agents IA",
+      "IA générative",
+      "MLOps",
+      "Data Engineer"
+    ],
+    "en": [
+      "Data & AI Engineer",
+      "AI Agents Engineer",
+      "Generative AI",
+      "MLOps",
+      "Data Engineer"
+    ]
+  },
+  "contact": {
+    "email": "ahmedgoniboulama@gmail.com",
+    "phone": "06 67 37 60 65",
+    "linkedin": "https://www.linkedin.com/in/ahmed-hadi-goni-boulama/",
+    "github": "https://github.com/HGBAhmed"
+  },
+  "summary": {
+    "fr": "Data & AI Engineer junior, double diplômé de l'ECE Paris (Data & IA, 2024-2026) et de l'EMSI Rabat (Informatique & Réseaux, 2018-2023). Stage de fin d'études chez AI Builders (groupe Wavestone) : 15 agents IA déployés en production en 6 mois pour différents clients (direction financière d'une holding, assureur), dont le fine-tuning de modèles open-source (92 % de bonnes réponses contre 77 % pour GPT-5.4 mini). Solide socle data engineering : pipelines batch, lakehouse, SQL, Spark et cloud. Je recherche un CDI à partir de février 2027 sur des missions de conception et de déploiement d'agents IA, de solutions d'IA générative et de pipelines MLOps.",
+    "en": "Junior Data & AI Engineer, double engineering degree from ECE Paris (Data & AI, 2024-2026) and EMSI Rabat (Computer Science & Networks, 2018-2023). End-of-studies internship at AI Builders (Wavestone group): 15 AI agents deployed in production in 6 months for various clients (a holding's finance department, an insurer), including open-source model fine-tuning (92% good answers vs 77% for GPT-5.4 mini). Strong data engineering foundation: batch pipelines, lakehouse, SQL, Spark and cloud. Looking for a full-time position from February 2027 on AI agent design and deployment, generative AI solutions and MLOps pipelines."
+  },
+  "skills": [
+    {
+      "group": {
+        "fr": "Agents & IA générative",
+        "en": "Agents & Generative AI"
+      },
+      "items": [
+        "Agents IA en production",
+        "Multi-agents",
+        "RAG",
+        "MCP",
+        "Context engineering",
+        "Claude API",
+        "LangChain",
+        "n8n",
+        "Copilot Studio",
+        "Power Automate"
+      ]
+    },
+    {
+      "group": {
+        "fr": "AI harness",
+        "en": "AI harness"
+      },
+      "items": [
+        "Claude Code",
+        "Cursor",
+        "Kilo Code"
+      ]
+    },
+    {
+      "group": {
+        "fr": "Data engineering",
+        "en": "Data Engineering"
+      },
+      "items": [
+        "Apache Spark",
+        "PySpark",
+        "SQL",
+        "dbt",
+        "Snowflake",
+        "Databricks",
+        "Supabase",
+        "Batch processing"
+      ]
+    },
+    {
+      "group": {
+        "fr": "Machine learning",
+        "en": "Machine Learning"
+      },
+      "items": [
+        "Fine-tuning QLoRA / PEFT",
+        "Unsloth",
+        "PyTorch",
+        "TensorFlow",
+        "Scikit-learn",
+        "Évaluation F1 et Dice"
+      ]
+    },
+    {
+      "group": {
+        "fr": "MLOps & observabilité",
+        "en": "MLOps & Observability"
+      },
+      "items": [
+        "Langfuse",
+        "Grafana",
+        "Docker",
+        "Terraform",
+        "GitHub Actions CI/CD",
+        "AWS",
+        "GCP",
+        "Azure ML"
+      ]
+    },
+    {
+      "group": {
+        "fr": "Développement",
+        "en": "Development"
+      },
+      "items": [
+        "Python",
+        "FastAPI",
+        "API REST",
+        "PostgreSQL",
+        "Java (Micronaut, Vert.x)",
+        "React",
+        "Firebase",
+        "Git"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": {
+        "fr": "ECE Paris",
+        "en": "ECE Paris"
+      },
+      "degree": {
+        "fr": "Diplôme d'ingénieur, Data & IA",
+        "en": "Engineering degree, Data & AI"
+      },
+      "period": "2024 - 2026",
+      "courses": {
+        "fr": "",
+        "en": ""
+      }
+    },
+    {
+      "school": {
+        "fr": "EMSI Rabat",
+        "en": "EMSI Rabat"
+      },
+      "degree": {
+        "fr": "Diplôme d'ingénieur d'État, Informatique & Réseaux",
+        "en": "State Engineering degree, Computer Science & Networks"
+      },
+      "period": "2018 - 2023",
+      "courses": {
+        "fr": "",
+        "en": ""
+      }
+    }
+  ],
+  "certifications": {
+    "fr": [
+      "AWS Academy Cloud Architecting",
+      "AWS Academy Data Engineering",
+      "Azure Databricks & Spark"
+    ],
+    "en": [
+      "AWS Academy Cloud Architecting",
+      "AWS Academy Data Engineering",
+      "Azure Databricks & Spark"
+    ]
+  },
+  "languages": [
+    {
+      "name": {
+        "fr": "Français",
+        "en": "French"
+      },
+      "level": {
+        "fr": "Langue maternelle",
+        "en": "Native"
+      }
+    },
+    {
+      "name": {
+        "fr": "Anglais",
+        "en": "English"
+      },
+      "level": {
+        "fr": "B2, TOEIC 870/990",
+        "en": "B2, TOEIC 870/990"
+      }
+    }
+  ],
+  "interests": {
+    "fr": [
+      "Football",
+      "Jeux vidéo",
+      "Lecture"
+    ],
+    "en": [
+      "Football",
+      "Video games",
+      "Reading"
+    ]
+  }
+}

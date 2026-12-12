@@ -1,0 +1,2 @@
+# Aucune dépendance externe requise : le serveur n'utilise que la bibliothèque standard Python.
+# (Fichier présent pour que Render exécute une étape de build standard.)

@@ -1,0 +1,153 @@
+[
+  {
+    "id": "ai-builders",
+    "company": "AI Builders, groupe Wavestone",
+    "role": {
+      "fr": "Analyste Data & IA, stage de fin d'études",
+      "en": "Data & AI Analyst, end-of-studies internship"
+    },
+    "period": {
+      "fr": "Juin - Nov. 2026",
+      "en": "Jun - Nov 2026"
+    },
+    "location": "Paris, France",
+    "description": {
+      "fr": "15 agents IA déployés en production en 6 mois pour différents clients, de la conception à l'observabilité en production, en lien direct avec les équipes métier.",
+      "en": "15 AI agents deployed in production in 6 months for various clients, from design to production observability, working directly with business teams."
+    },
+    "bullets": {
+      "fr": [
+        "4 agents IA en production pour la direction financière d'une holding : comptes rendus, notes d'orateur, alertes Excel et traduction. 12 h/semaine économisées. Copilot Studio, Power Automate, Python",
+        "10 agents conversationnels de recensement pour un assureur, connectés à une base RAG, avec API, base de données et hébergement gérés de bout en bout. FastAPI, Supabase, Render",
+        "Agent de comptes rendus à partir des enregistrements Teams pour 3 clients d'un même groupe, intégré à Microsoft 365 : compte rendu en 8 min au lieu de 1 h. Copilot Studio",
+        "Fine-tuning de 3 modèles open-source (Qwen3, Gemma 4, Ministral 3) : 92 % de bonnes réponses contre 77 % pour GPT-5.4 mini, avec des modèles plus légers et moins coûteux. Unsloth, PEFT"
+      ],
+      "en": [
+        "4 AI agents in production for a holding's finance department: reports, speaker notes, Excel alerts and translation. 12 hours per week saved. Copilot Studio, Power Automate, Python",
+        "10 conversational census agents for an insurer, connected to a RAG database, with API, database and hosting managed end to end. FastAPI, Supabase, Render",
+        "Meeting report agent from Teams recordings for 3 clients of the same group, integrated into Microsoft 365: report in 8 min instead of 1 hour. Copilot Studio",
+        "Fine-tuning of 3 open-source models (Qwen3, Gemma 4, Ministral 3): 92% good answers vs 77% for GPT-5.4 mini, with lighter and cheaper models. Unsloth, PEFT"
+      ]
+    },
+    "tech": [
+      "Copilot Studio",
+      "Power Automate",
+      "Python",
+      "FastAPI",
+      "Supabase",
+      "Render",
+      "RAG",
+      "Unsloth",
+      "PEFT",
+      "Fine-tuning LLM"
+    ]
+  },
+  {
+    "id": "sensoft",
+    "company": "Sensoft",
+    "role": {
+      "fr": "Développeur Back-end, stage",
+      "en": "Back-end Developer, internship"
+    },
+    "period": {
+      "fr": "Mai - Août 2025",
+      "en": "May - Aug 2025"
+    },
+    "location": "Paris, France",
+    "description": {
+      "fr": "Développement d'un pipeline de vérification d'identité en microservices : lecture automatique des pièces d'identité et contrôle par reconnaissance faciale, 100+ vérifications par jour.",
+      "en": "Built an identity verification pipeline in microservices: automatic reading of ID documents and facial recognition checks, 100+ verifications per day."
+    },
+    "bullets": {
+      "fr": [
+        "Pipeline de vérification d'identité en microservices (OCR + reconnaissance faciale)",
+        "100+ vérifications traitées par jour",
+        "Stockage sécurisé PostgreSQL"
+      ],
+      "en": [
+        "Microservice identity verification pipeline (OCR + facial recognition)",
+        "100+ verifications processed per day",
+        "Secure PostgreSQL storage"
+      ]
+    },
+    "tech": [
+      "Java",
+      "Micronaut",
+      "Python",
+      "OCR",
+      "Reconnaissance faciale",
+      "PostgreSQL",
+      "Microservices"
+    ]
+  },
+  {
+    "id": "3d-smart-factory",
+    "company": "3D Smart Factory",
+    "role": {
+      "fr": "Ingénieur Data & ML, stage",
+      "en": "Data & ML Engineer, internship"
+    },
+    "period": {
+      "fr": "Fév. - Juin 2023",
+      "en": "Feb - Jun 2023"
+    },
+    "location": "France",
+    "description": {
+      "fr": "Déploiement d'un agent d'analyse automatique des scans dentaires 3D : 92 % de concordance avec les analyses des experts. Mise en production du modèle via une API intégrée aux applications existantes de l'entreprise.",
+      "en": "Deployed an automatic 3D dental scan analysis agent: 92% agreement with expert analyses. Model put into production through an API integrated into the company's existing applications."
+    },
+    "bullets": {
+      "fr": [
+        "Agent d'analyse automatique des scans dentaires 3D : 92 % de concordance avec les experts (PyTorch)",
+        "Mise en production via une API FastAPI intégrée aux applications existantes"
+      ],
+      "en": [
+        "Automatic 3D dental scan analysis agent: 92% agreement with experts (PyTorch)",
+        "Production deployment via a FastAPI API integrated into existing applications"
+      ]
+    },
+    "tech": [
+      "PyTorch",
+      "Deep Learning",
+      "FastAPI",
+      "Vision 3D",
+      "92 % de concordance"
+    ]
+  },
+  {
+    "id": "orsys",
+    "company": "Orsys Communication",
+    "role": {
+      "fr": "Développeur Full Stack, stage",
+      "en": "Full Stack Developer, internship"
+    },
+    "period": {
+      "fr": "Juil. - Août 2022",
+      "en": "Jul - Aug 2022"
+    },
+    "location": "France",
+    "description": {
+      "fr": "Développement d'une application web responsive de suivi de documents en temps réel : interface claire et adaptée à tous les écrans, statut et avancement des documents mis à jour instantanément.",
+      "en": "Built a responsive web app for real-time document tracking: clear interface adapted to all screens, document status and progress updated instantly."
+    },
+    "bullets": {
+      "fr": [
+        "Application web responsive de suivi de documents en temps réel",
+        "Back-end et interface web : Vert.x, React",
+        "Authentification et stockage Firebase"
+      ],
+      "en": [
+        "Responsive real-time document tracking web app",
+        "Back-end and web interface: Vert.x, React",
+        "Firebase authentication and storage"
+      ]
+    },
+    "tech": [
+      "Vert.x",
+      "Java",
+      "React",
+      "Firebase",
+      "Responsive"
+    ]
+  }
+]

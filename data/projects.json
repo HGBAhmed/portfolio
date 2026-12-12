@@ -1,0 +1,134 @@
+[
+  {
+    "id": "multi-agents",
+    "title": {
+      "fr": "Orchestration multi-agents",
+      "en": "Multi-agent orchestration"
+    },
+    "tags": [
+      "Agents IA",
+      "n8n",
+      "Claude API",
+      "RAG",
+      "Multi-agents"
+    ],
+    "description": {
+      "fr": "Un agent principal analyse chaque demande et la route vers 4 agents spécialisés, appuyés sur une base de connaissances RAG.",
+      "en": "A main agent analyzes each request and routes it to 4 specialized agents, backed by a RAG knowledge base."
+    },
+    "details": {
+      "fr": "Architecture multi-agents orchestrée avec n8n : un orchestrateur central comprend l'intention de l'utilisateur et délègue à l'un des 4 agents spécialisés. La base de connaissances vectorielle (Supabase pgvector) alimente les agents en contexte via RAG, et les appels au modèle passent par la Claude API.",
+      "en": "Multi-agent architecture orchestrated with n8n: a central orchestrator understands the user's intent and delegates to one of 4 specialized agents. A vector knowledge base (Supabase pgvector) feeds the agents context via RAG, and model calls go through the Claude API."
+    },
+    "metrics": {
+      "fr": "1 orchestrateur + 4 agents spécialisés",
+      "en": "1 orchestrator + 4 specialized agents"
+    },
+    "tech": [
+      "n8n",
+      "Claude API",
+      "Supabase pgvector",
+      "RAG",
+      "Orchestration d'agents"
+    ]
+  },
+  {
+    "id": "pipeline-batch",
+    "title": {
+      "fr": "Pipeline de données batch vers entrepôt cloud",
+      "en": "Batch data pipeline to cloud warehouse"
+    },
+    "tags": [
+      "Spark",
+      "SQL",
+      "dbt",
+      "Snowflake",
+      "Data Engineering"
+    ],
+    "description": {
+      "fr": "Chargement automatique dans un entrepôt cloud, transformations SQL testées, données prêtes pour l'IA.",
+      "en": "Automatic loading into a cloud warehouse, tested SQL transformations, AI-ready data."
+    },
+    "details": {
+      "fr": "Pipeline batch complet avec Apache Spark : ingestion et chargement automatique dans Snowflake, transformations SQL modélisées et testées avec dbt (unicité, non-nullité, relations), pour livrer des données fiables et prêtes à l'emploi pour des cas d'usage IA.",
+      "en": "Complete batch pipeline with Apache Spark: ingestion and automatic loading into Snowflake, SQL transformations modeled and tested with dbt (uniqueness, non-null, relationships), delivering reliable, AI-ready data."
+    },
+    "metrics": {
+      "fr": "Données prêtes pour l'IA",
+      "en": "AI-ready data"
+    },
+    "tech": [
+      "Apache Spark",
+      "SQL",
+      "dbt",
+      "Snowflake",
+      "Batch"
+    ]
+  },
+  {
+    "id": "lakehouse",
+    "title": {
+      "fr": "Lakehouse Medallion",
+      "en": "Medallion Lakehouse"
+    },
+    "tags": [
+      "Databricks",
+      "PySpark",
+      "Lakehouse",
+      "Data Engineering"
+    ],
+    "description": {
+      "fr": "Logs transactionnels nettoyés et organisés pour l'analyse, sur une architecture Medallion.",
+      "en": "Transactional logs cleaned and organized for analysis, on a Medallion architecture."
+    },
+    "details": {
+      "fr": "Architecture Medallion sur Databricks avec PySpark : couche Bronze (ingestion brute des logs transactionnels), Silver (nettoyage et organisation), Gold (tables prêtes pour l'analyse métier).",
+      "en": "Medallion architecture on Databricks with PySpark: Bronze layer (raw transactional log ingestion), Silver (cleaning and organization), Gold (tables ready for business analysis)."
+    },
+    "metrics": {
+      "fr": "Architecture Bronze / Silver / Gold",
+      "en": "Bronze / Silver / Gold architecture"
+    },
+    "tech": [
+      "Databricks",
+      "PySpark",
+      "Delta Lake",
+      "Medallion",
+      "Logs transactionnels"
+    ]
+  },
+  {
+    "id": "mlops",
+    "title": {
+      "fr": "Pipeline MLOps : déploiement et ré-entraînement automatiques",
+      "en": "MLOps pipeline: automatic deployment and retraining"
+    },
+    "tags": [
+      "MLOps",
+      "AWS",
+      "Terraform",
+      "CI/CD",
+      "GitHub Actions"
+    ],
+    "description": {
+      "fr": "Infrastructure cloud définie en code et pipeline CI/CD avec déploiement et ré-entraînement automatiques des modèles.",
+      "en": "Cloud infrastructure defined as code and a CI/CD pipeline with automatic model deployment and retraining."
+    },
+    "details": {
+      "fr": "Pipeline MLOps de bout en bout : infrastructure AWS provisionnée avec Terraform (IaC), CI/CD GitHub Actions avec linting, tests unitaires, déploiement automatique et ré-entraînement automatique des modèles, artefacts versionnés.",
+      "en": "End-to-end MLOps pipeline: AWS infrastructure provisioned with Terraform (IaC), GitHub Actions CI/CD with linting, unit tests, automatic deployment and automatic model retraining, versioned artifacts."
+    },
+    "metrics": {
+      "fr": "Déploiement + ré-entraînement automatiques",
+      "en": "Automatic deployment + retraining"
+    },
+    "tech": [
+      "AWS",
+      "Terraform",
+      "GitHub Actions",
+      "CI/CD",
+      "Docker",
+      "MLOps"
+    ]
+  }
+]
